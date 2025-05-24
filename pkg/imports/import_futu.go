@@ -29,8 +29,8 @@ func ImportFutu(ctx context.Context, r io.Reader, w io.Writer) error {
 		if i == 0 {
 			continue
 		}
-		if len(row) < 36 {
-			return fmt.Errorf("csv row too short: %d (at least 36)", len(row))
+		if len(row) < 35 {
+			return fmt.Errorf("csv row too short: %d (at least 35)", len(row))
 		}
 		if row[20] == "" {
 			// 没有成交
@@ -56,9 +56,9 @@ func ImportFutu(ctx context.Context, r io.Reader, w io.Writer) error {
 		if err != nil {
 			return fmt.Errorf("parse date %q error: %w", row[21], err)
 		}
-		fees, err := decimal.NewFromString(strings.ReplaceAll(row[35], ",", "")) // 手续费
+		fees, err := decimal.NewFromString(strings.ReplaceAll(row[34], ",", "")) // 手续费
 		if err != nil {
-			return fmt.Errorf("parse fees %q error: %w", row[35], err)
+			return fmt.Errorf("parse fees %q error: %w", row[34], err)
 		}
 
 		switch side {
