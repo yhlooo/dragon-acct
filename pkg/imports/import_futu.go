@@ -44,7 +44,7 @@ func ImportFutu(_ context.Context, r io.Reader, w io.Writer) error {
 					nameI = j
 				case "Currency":
 					currencyI = j
-				case "Filled":
+				case "Fill Qty":
 					quantityI = j
 				case "Fill Price":
 					priceI = j
@@ -64,7 +64,7 @@ func ImportFutu(_ context.Context, r io.Reader, w io.Writer) error {
 			case currencyI == -1:
 				return fmt.Errorf(`"Currency" column not found in CSV`)
 			case quantityI == -1:
-				return fmt.Errorf(`"Filled" column not found in CSV`)
+				return fmt.Errorf(`"Fill Qty" column not found in CSV`)
 			case priceI == -1:
 				return fmt.Errorf(`"Fill Price" column not found in CSV`)
 			case amountI == -1:
